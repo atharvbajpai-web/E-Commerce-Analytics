@@ -42,14 +42,14 @@ ORDER BY orders DESC;
 
 -- Q5. Year-wise revenue, profit and orders
 SELECT
-    SUBSTR(order_date, 1, 4)           AS year,
-    COUNT(*)                           AS orders,
-    ROUND(SUM(net_sales), 0)           AS revenue,
-    ROUND(SUM(profit), 0)              AS profit,
-    ROUND(SUM(profit) * 100.0 / SUM(net_sales), 1) AS margin_pct
+    EXTRACT(YEAR FROM order_date)                          AS order_year,
+    COUNT(*)                                                    AS orders,
+    ROUND(SUM(net_sales), 0)                                    AS revenue,
+    ROUND(SUM(profit), 0)                                       AS profit,
+    ROUND(SUM(profit) * 100.0 / NULLIF(SUM(net_sales), 0), 1)   AS margin_pct
 FROM orders
-GROUP BY SUBSTR(order_date, 1, 4)
-ORDER BY year;
+GROUP BY EXTRACT(YEAR FROM order_date)
+ORDER BY order_year;
 
 
 -- Q6. Month-wise revenue and profit (for the trend line)
