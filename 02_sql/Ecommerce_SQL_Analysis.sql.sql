@@ -54,12 +54,12 @@ ORDER BY order_year;
 
 -- Q6. Month-wise revenue and profit (for the trend line)
 SELECT
-    SUBSTR(order_date, 1, 7)           AS month,
+     EXTRACT(MONTH FROM order_date)                          AS month,
     COUNT(*)                           AS orders,
     ROUND(SUM(net_sales), 0)           AS revenue,
     ROUND(SUM(profit), 0)              AS profit
 FROM orders
-GROUP BY SUBSTR(order_date, 1, 7)
+GROUP BY      EXTRACT(MONTH FROM order_date)
 ORDER BY month;
 
 
